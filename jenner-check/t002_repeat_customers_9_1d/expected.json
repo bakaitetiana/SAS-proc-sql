@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-19T14:41:58.122063Z",
+  "_captured_run_id": "r_27952aa9c2f94662bb5b1a5b9fcea63e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.TABLE9_D created, with 4 rows and 1 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

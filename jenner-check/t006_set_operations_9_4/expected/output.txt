@@ -1,0 +1,8 @@
+                                                      Exercise 9.4               14:42 Saturday, December 19, 2026     1
+
+a   b          c  indyk
+-----------------------
+u   t          9  1
+v   t          8  1
+x   p          1  .
+y   q          2  .

@@ -1,0 +1,49 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname lab9 "%sysfunc(pathname(work))"; /* sample tables standing in for the original lab9 library */
+NOTE: Libref LAB9 refers to the same physical library as WORK.
+NOTE: Libref LAB9 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9f990502115f443ebe29228f9f62832a/work/7c6d6d50-169d-4f3d-affe-f611f034789f
+3
+4          data lab9.z1;
+5            length art $4 dat quantity 8;
+6            infile datalines dsd;
+7            input art $ dat :date9. quantity;
+8            format dat date9.;
+9            datalines;
+16         ;
+17         run;
+
+NOTE: The data set LAB9.Z1 has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* Exercise 9.3  */
+20         proc sql;
+21         	create table table9_3 as
+22         	select art,
+23         	sum (case when dat="19jul06"d then quantity end) as d19jul2006,
+24         	sum (case when dat="20jul06"d then quantity end) as d20jul2006,
+25         	sum (case when dat="21jul06"d then quantity end) as d21jul2006,
+26         	sum (case when dat="22jul06"d then quantity end) as d22jul2006,
+27         	sum (case when dat="23jul06"d then quantity end) as d23jul2006,
+28         	sum (case when dat="24jul06"d then quantity end) as d24jul2006,
+29         	sum (case when dat="25jul06"d then quantity end) as d25jul2006,
+30         	sum (case when dat="26jul06"d then quantity end) as d26jul2006,
+31         	sum (case when dat="27jul06"d then quantity end) as d27jul2006,
+32         	sum (case when dat="28jul06"d then quantity end) as d28jul2006
+33         	from lab9.z1
+34         	group by art
+35         	order by art;
+NOTE: Table WORK.TABLE9_3 created, with 3 rows and 11 columns.
+36         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+37

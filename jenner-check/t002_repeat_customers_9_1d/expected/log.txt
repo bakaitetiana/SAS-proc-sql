@@ -1,0 +1,64 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname lab9 "%sysfunc(pathname(work))"; /* sample tables standing in for the original lab9 library */
+NOTE: Libref LAB9 refers to the same physical library as WORK.
+NOTE: Libref LAB9 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_27952aa9c2f94662bb5b1a5b9fcea63e/work/a96a023a-be64-4ff8-8115-b24dfbe87e61
+3
+4          data lab9.customers;
+5            length nr_customer 8 name surname $12;
+6            infile datalines dsd;
+7            input nr_customer name $ surname $;
+8            datalines;
+14         ;
+15         run;
+
+NOTE: The data set LAB9.CUSTOMERS has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         data lab9.rental;
+18           length nr_car $6 nr_rent_office nr_office_return nr_customer nr_employee_rent nr_employee_return 8 date_rent date_return $10 day_price 8;
+19           infile datalines dsd;
+20           input nr_car $ nr_rent_office nr_office_return nr_customer nr_employee_rent nr_employee_return date_rent $ date_return $ day_price;
+21           datalines;
+31         ;
+32         run;
+
+NOTE: The data set LAB9.RENTAL has 9 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         *9.1.d;
+35         proc sql;
+36         	create table table9_d as
+37         	select c.surname
+38         	from lab9.customers as c
+39         	where nr_customer in
+40         	(
+41         		select c.nr_customer
+42         		from lab9.customers as c
+43         		inner join lab9.rental as r on r.nr_customer=c.nr_customer
+44         		group by c.nr_customer
+45         		having count(*) > 1
+46         	)
+47         	and nr_customer in
+48         	(
+49         		select r1.nr_customer
+50         		from lab9.rental as r1, lab9.rental as r2
+51         		where r1.nr_car <> r2.nr_car and r1.nr_customer = r2.nr_customer
+52         	);
+NOTE: Table WORK.TABLE9_D created, with 4 rows and 1 columns.
+53         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
