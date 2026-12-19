@@ -1,0 +1,62 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname lab9 "%sysfunc(pathname(work))"; /* sample tables standing in for the original lab9 library */
+NOTE: Libref LAB9 refers to the same physical library as WORK.
+NOTE: Libref LAB9 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a0fd44796ca34847987f4e9f59ac8ae7/work/810e9352-c1ad-4834-a491-3957e88c087a
+3
+4          data lab9.employees;
+5            length nr_employee 8 name surname $12 date_employment 8;
+6            infile datalines dsd;
+7            input nr_employee name $ surname $ date_employment :date9.;
+8            format date_employment date9.;
+9            datalines;
+15         ;
+16         run;
+
+NOTE: The data set LAB9.EMPLOYEES has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         data lab9.rental;
+19           length nr_car $6 nr_rent_office nr_office_return nr_customer nr_employee_rent nr_employee_return 8 date_rent date_return $10 day_price 8;
+20           infile datalines dsd;
+21           input nr_car $ nr_rent_office nr_office_return nr_customer nr_employee_rent nr_employee_return date_rent $ date_return $ day_price;
+22           datalines;
+32         ;
+33         run;
+
+NOTE: The data set LAB9.RENTAL has 9 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         *9.1.f;
+36         proc sql;
+37         	create table table9_f as
+38         	select e.nr_employee, e.name, e.surname
+39         	from lab9.employees as e
+40         	where nr_employee in
+41         	(
+42         		select r1.nr_employee_rent
+43         		from lab9.rental as r1
+44         		where r1.nr_rent_office ~= r1.nr_office_return
+45         		union
+46         		select r2.nr_employee_return
+47         		from lab9.rental as r2
+48         		where r2.nr_rent_office ~= r2.nr_office_return
+49         	)
+50         	;
+NOTE: Table WORK.TABLE9_F created, with 4 rows and 3 columns.
+51         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+

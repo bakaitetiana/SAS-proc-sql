@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_set_operations_9_4",
+  "source_file": "Bakai_lab9.sas",
+  "source_blob_sha": "1a51991d3975f7a68ad8ccccc437acb747c24cbb",
+  "source_commit": "b2c33e786177a77dca98a3da95f1d36d336ba694",
+  "notes": "Exercise fragment of Bakai_lab9.sas, statements unchanged. Original libname to a local Windows path replaced by a libname over WORK in autoexec.sas, with small sample tables standing in for the lab9 library."
+}
